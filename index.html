@@ -12,7 +12,7 @@
             --accent-glow: #4facfe;
         }
 
-        /* Reset global para dispositivos móviles */
+        /* Reset global para evitar problemas en móviles */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -22,7 +22,6 @@
         body {
             padding: 20px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            /* Degradado Cyberpunk profundo */
             background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 100%);
             min-height: 100vh;
             color: #f1f5f9;
@@ -59,7 +58,7 @@
             text-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
         }
 
-        /* Cuadrícula de botones futuristas */
+        /* Cuadrícula de botones */
         .menu-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -88,7 +87,7 @@
             color: #ffffff;
         }
 
-        /* Botón Activo con Degradado Vibrante */
+        /* Botón Activo */
         .btn-tema.activo {
             background: linear-gradient(135deg, var(--neon-blue) 0%, var(--accent-glow) 100%);
             color: #0f172a;
@@ -110,8 +109,9 @@
             display: block;
         }
 
+        /* CORREGIDO: margin en lugar de margin-0 */
         .info-section h3 { 
-            margin-0: 0;
+            margin: 0;
             margin-bottom: 15px;
             color: var(--neon-blue);
             font-size: 1.3rem;
@@ -129,7 +129,7 @@
             color: #cbd5e1;
         }
 
-        /* Contenedor de imágenes de alta calidad */
+        /* Galería de imágenes */
         .image-gallery {
             display: flex;
             flex-direction: column;
@@ -159,13 +159,12 @@
             display: block;
         }
 
-        /* Animación fluida de entrada */
         @keyframes cubicEffect {
             from { opacity: 0; transform: scale(0.96) translateY(8px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        /* Optimización estricta para celulares */
+        /* Ajustes para celulares */
         @media (max-width: 480px) {
             body {
                 padding: 12px;
