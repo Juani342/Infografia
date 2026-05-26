@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Infografía</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Fondo con degradado chido */
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Efecto Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            max-width: 400px; /* Tamaño ideal para celular */
+            width: 100%;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        h1 {
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .dato-clave {
+            margin-top: 25px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        h3 { margin: 0 0 10px 0; color: #4facfe; }
+        p { margin: 0; line-height: 1.5; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <h1>El Título de tu Tema</h1>
+        
+        <div class="dato-clave">
+            <h3>Punto Importante 1</h3>
+            <p>Aquí pones la información directa y al grano. Recuerda que es una infografía.</p>
+        </div>
+
+        <div class="dato-clave">
+            <h3>Dato Curioso</h3>
+            <p>Puedes agregar listas o estadísticas para que sea fácil de leer en la pantalla.</p>
+        </div>
+        
+        <div class="dato-clave">
+            <h3>Conclusión</h3>
+            <p>Último bloque de información para cerrar tu tema.</p>
+        </div>
+    </div>
+
+</body>
+</html>
