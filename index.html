@@ -2,71 +2,297 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Infografía</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Infografía: Monterrey</title>
     <style>
-        body {
+        :root {
+            --glass-bg: rgba(15, 23, 42, 0.65);
+            --glass-border: rgba(0, 242, 254, 0.25);
+            --neon-blue: #00f2fe;
+            --accent-glow: #4facfe;
+        }
+
+        /* Reset global para dispositivos móviles */
+        * {
+            box-sizing: border-box;
             margin: 0;
+            padding: 0;
+        }
+
+        body {
             padding: 20px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            /* Fondo con degradado chido */
-            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            /* Degradado Cyberpunk profundo */
+            background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 100%);
             min-height: 100vh;
-            color: #ffffff;
+            color: #f1f5f9;
             display: flex;
             justify-content: center;
+            align-items: flex-start;
         }
         
-        /* Efecto Glassmorphism */
+        /* Tarjeta con efecto Cyber-Glass */
         .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 30px;
-            max-width: 400px; /* Tamaño ideal para celular */
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            max-width: 480px;
             width: 100%;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.5), 
+                        0 0 20px 0 rgba(0, 242, 254, 0.15);
+            margin-top: 10px;
         }
 
+        /* Título con efecto Neón */
         h1 {
             text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 15px;
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
         }
 
-        .dato-clave {
-            margin-top: 25px;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 15px;
+        /* Cuadrícula de botones futuristas */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* Estilo de los botones */
+        .btn-tema {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            padding: 14px 8px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-tema:hover {
+            background: rgba(79, 172, 254, 0.15);
+            border-color: rgba(79, 172, 254, 0.4);
+            color: #ffffff;
+        }
+
+        /* Botón Activo con Degradado Vibrante */
+        .btn-tema.activo {
+            background: linear-gradient(135deg, var(--neon-blue) 0%, var(--accent-glow) 100%);
+            color: #0f172a;
+            border: none;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+
+        /* Paneles de información */
+        .info-section {
+            display: none;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: cubicEffect 0.4s ease-out;
+        }
+
+        .info-section.activa {
+            display: block;
+        }
+
+        .info-section h3 { 
+            margin-0: 0;
+            margin-bottom: 15px;
+            color: var(--neon-blue);
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-bottom: 1px dashed rgba(0, 242, 254, 0.3);
+            padding-bottom: 8px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+        
+        .info-section p { 
+            margin: 0 0 16px 0; 
+            line-height: 1.7; 
+            font-size: 0.95rem; 
+            text-align: justify;
+            color: #cbd5e1;
+        }
+
+        /* Contenedor de imágenes de alta calidad */
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .img-container {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .img-container:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 242, 254, 0.4);
+        }
+
+        .infografia-img {
+            width: 100%;
+            height: auto;
             border-radius: 12px;
+            display: block;
         }
 
-        h3 { margin: 0 0 10px 0; color: #4facfe; }
-        p { margin: 0; line-height: 1.5; font-size: 0.95rem; }
+        /* Animación fluida de entrada */
+        @keyframes cubicEffect {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Optimización estricta para celulares */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            
+            .glass-card {
+                padding: 18px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            .menu-grid {
+                gap: 8px;
+            }
+
+            .btn-tema {
+                padding: 12px 4px;
+                font-size: 0.85rem;
+                border-radius: 12px;
+            }
+
+            .info-section {
+                padding: 16px;
+            }
+
+            .info-section p {
+                font-size: 0.9rem;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="glass-card">
-        <h1>El Título de tu Tema</h1>
+        <h1>Descubre Monterrey</h1>
         
-        <div class="dato-clave">
-            <h3>Punto Importante 1</h3>
-            <p>Aquí pones la información directa y al grano. Recuerda que es una infografía.</p>
+        <div class="menu-grid">
+            <button class="btn-tema activo" onclick="mostrarSeccion('sec-info', this)">Información</button>
+            <button class="btn-tema" onclick="mostrarSeccion('sec-estadios', this)">Estadios</button>
+            <button class="btn-tema" onclick="mostrarSeccion('sec-cultura', this)">Cultura y Lugares</button>
+            <button class="btn-tema" onclick="mostrarSeccion('sec-comida', this)">Comida</button>
         </div>
 
-        <div class="dato-clave">
-            <h3>Dato Curioso</h3>
-            <p>Puedes agregar listas o estadísticas para que sea fácil de leer en la pantalla.</p>
+        <div id="sec-info" class="info-section activa">
+            <h3>Información sobre Monterrey</h3>
+            <p>Monterrey es una de las ciudades más importantes de México y se encuentra en Nuevo León. Es conocida por el Cerro de la Silla, su cultura y su comida típica como el cabrito y la carne asada.</p>
+            
+            <div class="image-gallery">
+                <div class="img-container">
+                    <img src="informonte.png" alt="Información Monterrey" class="infografia-img">
+                </div>
+
+                <p>Además, Monterrey será una de las sedes del Mundial FIFA 2026 y algunos partidos se jugarán en el Estadio BBVA.</p>
+                
+                <div class="img-container">
+                    <img src="infomonte2.jpg" alt="Mundial Monterrey" class="infografia-img">
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-estadios" class="info-section">
+            <h3>Estadios y Mundial</h3>
+            <p>CF Monterrey juega en el Estadio BBVA, inaugurado en 2015 y conocido como "El Gigante de Acero". Tiene capacidad para más de 53 mil personas y será sede del Mundial 2026.</p>
+            
+            <div class="image-gallery">
+                <div class="img-container">
+                    <img src="estadio1.png" alt="Estadio BBVA" class="infografia-img">
+                </div>
+
+                <p>En Monterrey se jugarán 4 partidos mundialistas, incluyendo encuentros de fase de grupos y uno de eliminación directa. La ciudad también es reconocida por su gran pasión por el fútbol y por el equipo Tigres UANL.</p>
+                
+                <div class="img-container">
+                    <img src="estadio2.jpg" alt="Estadio Monterrey" class="infografia-img">
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-cultura" class="info-section">
+            <h3>Cultura y Lugares</h3>
+            <p>La cultura de Monterrey combina tradición y modernidad. La ciudad es conocida por su música norteña, sus festivales y sus tradiciones familiares.</p>
+            
+            <div class="image-gallery">
+                <div class="img-container">
+                    <img src="cultura1.jpg" alt="Cultura de Monterrey" class="infografia-img">
+                </div>
+
+                <p>Entre los lugares más representativos están el <strong>Cerro de la Silla</strong>, símbolo de la ciudad; el <strong>Paseo Santa Lucía</strong>, un canal turístico muy visitado; y el <strong>Parque Fundidora</strong>, un parque cultural y recreativo muy importante.</p>
+                
+                <div class="img-container">
+                    <img src="cultura2.jpg" alt="Lugares de Monterrey" class="infografia-img">
+                </div>
+            </div>
         </div>
         
-        <div class="dato-clave">
-            <h3>Conclusión</h3>
-            <p>Último bloque de información para cerrar tu tema.</p>
+        <div id="sec-comida" class="info-section">
+            <h3>Comida Típica</h3>
+            <p>La comida típica de Monterrey es muy famosa en todo México. Uno de sus platillos más conocidos es el <strong>cabrito</strong>, que se cocina asado al carbón.</p>
+            
+            <div class="image-gallery">
+                <div class="img-container">
+                    <img src="comida1.jfif" alt="Cabrito Regiomontano" class="infografia-img">
+                </div>
+
+                <p>También destaca la <strong>carne asada</strong>, preparada en parrilla y muy tradicional en reuniones familiares. Otro platillo típico es la <strong>machaca con huevo</strong>, hecha con carne seca deshebrada mezclada con huevo.</p>
+                
+                <div class="img-container">
+                    <img src="comida2.jpeg" alt="Carne Asada" class="infografia-img">
+                </div>
+            </div>
         </div>
     </div>
 
+    <script>
+        function mostrarSeccion(idSeccion, botonPresionado) {
+            let secciones = document.querySelectorAll('.info-section');
+            secciones.forEach(sec => sec.classList.remove('activa'));
+
+            let botones = document.querySelectorAll('.btn-tema');
+            botones.forEach(btn => btn.classList.remove('activo'));
+
+            document.getElementById(idSeccion).classList.add('activa');
+            botonPresionado.classList.add('activo');
+        }
+    </script>
 </body>
 </html>
